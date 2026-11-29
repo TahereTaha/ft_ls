@@ -48,4 +48,5 @@ bugs:
 - [x]	inacesible files give only a generic error.
 - [x]	error for unexistent flags doesn't exit and runs the ls command.
 - [x]	return correct error status after errors.
+- [ ]	it segfaults on `./ft_ls -a -l /var/tmp`
 
