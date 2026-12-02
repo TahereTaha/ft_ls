@@ -38,10 +38,16 @@ void	calc_slot_size(struct file_info **filev)
 		current_nlink = get_num_size(filev[i]->nlink);
 		
 		struct passwd	*user_info = getpwuid(filev[i]->uid);
-		current_user = ft_strlen(user_info->pw_name);
+		if  (!user_info)
+			current_user = get_num_size(filev[i]->uid);
+		else
+			current_user = ft_strlen(user_info->pw_name);
 		
 		struct group	*group_info = getgrgid(filev[i]->gid);
-		current_group = ft_strlen(group_info->gr_name);
+		if (!group_info)
+			current_group = get_num_size(filev[i]->gid);
+		else
+			current_group = ft_strlen(group_info->gr_name);
 		
 		current_size = get_num_size(filev[i]->size);
 

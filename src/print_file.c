@@ -127,18 +127,36 @@ static void	print_num(size_t num, size_t slot_size)
 
 static void	print_user(uid_t uid, size_t slot_size)
 {
-	char	*fmt_str = get_fmt_str(slot_size, "s ", "%-");
 	struct passwd	*user_info = getpwuid(uid);
-	ft_printf(fmt_str, user_info->pw_name);
-	free(fmt_str);
+	if (user_info)
+	{
+		char	*fmt_str = get_fmt_str(slot_size, "s ", "%-");
+		ft_printf(fmt_str, user_info->pw_name);
+		free(fmt_str);
+	}
+	else
+	{
+		char	*fmt_str = get_fmt_str(slot_size, "u ", "%");
+		ft_printf(fmt_str, uid);
+		free(fmt_str);
+	}
 }
 
 static void	print_group(gid_t gid, size_t slot_size)
 {
-	char	*fmt_str = get_fmt_str(slot_size, "s ", "%-");
 	struct group	*group_info = getgrgid(gid);
-	ft_printf(fmt_str, group_info->gr_name);
-	free(fmt_str);
+	if (group_info)
+	{
+		char	*fmt_str = get_fmt_str(slot_size, "s ", "%-");
+		ft_printf(fmt_str, group_info->gr_name);
+		free(fmt_str);
+	}
+	else
+	{
+		char	*fmt_str = get_fmt_str(slot_size, "u ", "%");
+		ft_printf(fmt_str, gid);
+		free(fmt_str);
+	}
 }
 
 static void	print_date(struct timespec date)

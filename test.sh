@@ -74,5 +74,6 @@ test_ls 19	-la
 test_ls 20	src -laRRR
 test_ls 21	-t
 test_ls 22	/sgoinfre/students/abenich
+test_ls 23	/tmp -l
 
 
